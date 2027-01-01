@@ -1,0 +1,4 @@
+[stderr] 2026-12-29T22:41:56.691672Z  INFO tequila: tequila build version="0.8.3-rc2" build="TEQUILA-BUILD-ID:0.8.3-rc2-pascal-v5;"
+[stderr] 2026-12-29T22:41:58.968562Z  INFO larp_gpu::pascal_corner: Pascal v3: batched indirect corner draws enabled
+[stderr] 2026-12-29T22:42:00.894676Z  INFO larp_gpu::host: Pascal test: MeshEmu device feature query support=Some(true)
+[stderr] 2026-12-29T22:43:48.799954Z  WARN larp_gpu::draw: Pascal v5 diffuse resolve skipped

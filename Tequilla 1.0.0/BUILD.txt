@@ -1,0 +1,24 @@
+Unofficial Classic Pascal V6 test build, 2026-12-30. GPLv3. See START-V6.txt.
+Base https://github.com/recompdev/tequila commit e5ae11a553eb8b06925acf306d99958245f9bce5
+V6 ports the listed V5 changes to 1.0.0. .v4 files are pristine 1.0.0 inputs.
+New optional filter in crates/larp-hle/src/mouselook.rs. Test using rustc --test check.rs -o check and ./check.
+Provider from supplied PascalVODKA-main.zip, third-party/meshemu/bin unchanged
+(available in the separate V6 binary package as pascal-provider). See MeshEmu/build.ps1 for rebuild.
+Changes in crates/larp-gpu/src/{host,pipeline}.rs and apps/larp/{build.rs,agility.def}.
+v5: Adapted PascalVODKA ambient.rs, draw.rs, rayquery.rs and shader_replace.rs (GPLv3). Replaces V4 fill.
+The .v4 sources supply the pre-change non-RT cache identity. RT entries also hash current sites.rs and rayquery.rs.
+Future global changes to these source files must update the global baseline if affecting non-RT programs.
+v3: pascal_corner.rs adapted from PascalVODKA meshemu.rs, connected via host.rs, lib.rs and draw.rs.
+v2: also changed crates/larp-gpu/src/pipeline/host.rs for mesh root budget.
+PascalShadows contains the five shadow sources and include from PascalVODKA-main.zip (shaders/replace).
+Linux x64 with Rust 1.98.1 + rust-std x86_64-pc-windows-gnu, LLVM-MinGW 20261215 UCRT,
+DXC 1.10.2611.19. In a private toolchain copy use static libraries instead of
+the .dll.a import libraries for libc++, libwinpthread, libunwind. Provide libgcc.a
+as a link to clang_rt.builtins-x86_64.a and libgcc_eh.a to libunwind.a.
+From Tequila directory, with those tools on PATH:
+export DXC=$(which dxc) RUSTFLAGS='-C target-cpu=x86-64-v3' TEQUILA_BUILD_ID=1.0.0-pascal-v6
+export CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_DEBUG=0
+cargo build --locked --release --target x86_64-pc-windows-gnu -p larp -j6
+export OUT="$PWD/out/shader-replace" SRC="$PWD/../PascalShadows" ORIGINAL="$PWD/target/shader-replace"
+export RETIRED="$PWD/crates/larp-gpu/src/retired_shaders.rs"
+bash "$SRC/shadows.sh" && python3 "$SRC/filter.py"
